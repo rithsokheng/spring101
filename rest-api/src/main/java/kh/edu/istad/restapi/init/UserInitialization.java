@@ -19,7 +19,7 @@ public class UserInitialization implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
-        if (userRepository.existsByUsername("admin")) {
+        if (userRepository.findByUsername("admin").isPresent()) {
             return;
         }
 
